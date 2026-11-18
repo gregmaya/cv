@@ -3,12 +3,21 @@
 Página del CV pensada para el móvil, con el PDF original para descargar y seguimiento de visitas por destinatario.
 
 ## Archivos
-- `index.html`: la página completa (estilos y scripts incluidos).
-- `Gregorio-Maya-CV.pdf`: el PDF que baja el botón "Descargar PDF". Se sirve tal cual.
-- `og-cv-2.png`: la imagen de la tarjeta de vista previa en WhatsApp/LinkedIn.
+Hay dos versiones independientes, sin enlaces entre sí:
+
+| Versión | Dirección | PDF | Vista previa |
+|---|---|---|---|
+| Profesional | `/cv/` → `index.html` | `Gregorio-Maya-CV.pdf` | `og-cv-2.png` |
+| Académica | `/cv/ac/` → `ac/index.html` | `ac/Gregorio-Maya-CV-academico.pdf` | `ac/og-ac.png` |
+
+- `assets/cv.css` y `assets/cv.js`: estilos, cabecera fija, analítica y botón Compartir, comunes a las dos.
+  Cada página define antes `window.CVCONF = {ver, url, titulo}`: `ver` es el prefijo de la ruta en GoatCounter
+  (`cv` o `ac`) y `url` la dirección base que usa Compartir, así que los códigos hijo siguen en la misma versión.
+- Los PDF se sirven tal cual.
 
 ## Seguimiento
-Cada envío lleva un código: `https://gregmaya.github.io/cv/?r=k7`.
+Cada envío lleva un código: `https://gregmaya.github.io/cv/?r=k7` (profesional) o `https://gregmaya.github.io/cv/ac/?r=k7` (académica).
+Los dos comparten la misma lista de códigos; la columna I "Versión" de la hoja dice cuál se envió.
 Los códigos y a quién se asignó cada uno viven en la hoja de Google "CV · Códigos de seguimiento"
 (y en la mini app de Apps Script que la rellena desde el móvil). Los códigos que empiezan por `t` son pruebas.
 
@@ -19,7 +28,8 @@ Rutas que registra la página:
 | Ruta | Qué significa |
 |---|---|
 | `cv/r/k7` | alguien abrió la página con el código `k7` |
-| `cv/sin-codigo` | visita sin código (LinkedIn, URL escrita a mano…) |
+| `ac/r/k7` | lo mismo en la versión académica |
+| `cv/sin-codigo`, `ac/sin-codigo` | visita sin código (LinkedIn, URL escrita a mano…) |
 | `pdf/r/k7` | descarga del PDF con ese código |
 | `whatsapp/r/k7`, `email/r/k7`, `linkedin/r/k7`, `github/r/k7` | clic en ese botón de contacto |
 | `share/r/k7.m3` | alguien con el código `k7` tocó "Compartir" y se generó el código hijo `k7.m3` |
