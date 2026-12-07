@@ -1,8 +1,9 @@
 /* Comportamiento común de las dos versiones del CV.
  * Cada página define antes window.CVCONF = {ver, url, titulo}:
- *   ver    prefijo de la visita en GoatCounter ('cv' profesional, 'ac' académica)
+ *   ver    prefijo de la visita en GoatCounter ('cv' profesional, 'ac' académica, 'en' académica en inglés)
  *   url    dirección base de esa versión, para los enlaces del botón Compartir
  *   titulo título del enlace al compartir
+ *   copiado (opcional) aviso al copiar el enlace; por defecto 'Enlace copiado'
  */
 
 /* ---------- Cabecera fija y capítulos ---------- */
@@ -100,7 +101,7 @@
         if (navigator.share) {
           navigator.share({title: C.titulo, url: url}).catch(function(){});
         } else {
-          copiar(url).then(function(){ toast('Enlace copiado'); });
+          copiar(url).then(function(){ toast(C.copiado || 'Enlace copiado'); });
         }
       });
     });
